@@ -14,12 +14,12 @@ const App = () => {
     category: 'general'
   });
 
-  // Состояния для слайдера отзывов
+  // Состояния для слайдера отзывоваыа
   const [reviews, setReviews] = useState([]);
   const [currentReviewIndex, setCurrentReviewIndex] = useState(0);
   const [slideDirection, setSlideDirection] = useState('next'); // 'next' или 'prev'
 
-  // Состояния для фильтров
+  // Состояния для фильтроввы
   const [activeFilters, setActiveFilters] = useState({
     hit: false,
     new: false,
