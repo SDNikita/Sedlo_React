@@ -1,70 +1,232 @@
-# Getting Started with Create React App
+# Курсовая работа по дисциплине «Веб-Проектирование»
+## Тема: «Разработка сайта на React»
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+---
 
-## Available Scripts
+### ОБРАЗОВАТЕЛЬНОЕ УЧРЕЖДЕНИЕ
+**Минобрнауки России**  
+Федеральное государственное бюджетное образовательное учреждение высшего образования  
+«Нижегородский государственный архитектурно-строительный университет» (ННГАСУ)  
+Кафедра «Прикладной информатики и статистики»
 
-In the project directory, you can run:
+---
 
-### `npm start`
+### АВТОР РАБОТЫ
+**Сиднев Н.А.**  
+Обучающийся 3 курса группы ПРИ23/2  
+очной формы обучения
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+---
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### НАУЧНЫЙ РУКОВОДИТЕЛЬ
+**Ларичева Т.В.**  
+кандидат педагогических наук, доцент
 
-### `npm test`
+---
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### Место и год выполнения
+Нижний Новгород, 2025
 
-### `npm run build`
+---
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## СОДЕРЖАНИЕ
+1. [Введение](#введение)
+2. [Глава 1. Теоретический вопрос](#глава-1-теоретический-вопрос)
+   - 1.1. Инструменты сборки в экосистеме NPM
+3. [Глава 2. Практическая часть](#глава-2-практическая-часть)
+   - 2.1. Предметная область интернет-магазина настольных игр
+   - 2.2. Описание дизайна сайта
+   - 2.3. Описание структуры сайта
+   - 2.4. Адаптивная верстка
+4. [Заключение](#заключение)
+5. [Список литературы](#список-литературы)
+6. [Приложение](#приложение)
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+---
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## ВВЕДЕНИЕ
 
-### `npm run eject`
+Современный рынок электронной коммерции характеризуется интенсивным развитием и высокой конкуренцией. Особое место занимают нишевые интернет-магазины, специализирующиеся на конкретных товарных категориях, таких как настольные игры. Проектирование эффективной веб-платформы для продажи настольных игр требует учета специфических особенностей: необходимости предоставления подробной информации о товарах, удобной системы фильтрации и возможности экспертной помощи в выборе игр.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+**Цель работы:** Разработать полнофункциональный интернет-магазин настольных игр "Sedlo" на основе современных веб-технологий, обеспечивающий удобный пользовательский интерфейс, эффективную систему каталогизации товаров и комплексное взаимодействие с клиентами.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+---
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## ГЛАВА 1. ТЕОРЕТИЧЕСКИЙ ВОПРОС
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### Инструменты сборки в экосистеме NPM
 
-## Learn More
+Современная веб-разработка требует компиляции, оптимизации, минификации кода и упаковки модулей. Центральным узлом этой инфраструктуры является NPM (Node Package Manager), который служит фундаментом для установки, настройки и запуска инструментов сборки.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+#### Основы NPM
+NPM работает с пакетами – легко распространяемыми модулями кода, которые можно использовать как строительные блоки для приложений. Через NPM доступны миллионы готовых решений, ускоряющих разработку. Взаимодействие происходит через командную строку.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+#### Классификация инструментов сборки
 
-### Code Splitting
+1. **Таск-раннеры (Task Runners)** – первое поколение инструментов автоматизации:
+   - **Grunt**: Конфигурируется через `Gruntfile.js`, имеет обширную экосистему плагинов.
+   - **Gulp**: Использует потоковый подход и код вместо конфигурации (`gulpfile.js`).
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+2. **Модульные сборщики (Bundlers)** – для сборки модулей в бандлы:
+   - **Webpack**: Де-факто стандарт, строит граф зависимостей всего приложения.
+   - **Parcel**: Сборщик с нулевой конфигурацией, идеален для прототипирования.
+   - **Rollup**: Оптимизирован для сборки библиотек, использует tree-shaking.
 
-### Analyzing the Bundle Size
+3. **Современные мета-сборщики и нативные инструменты**:
+   - **Vite**: Использует нативные ES-модули для разработки и Rollup для продакшена.
+   - **NPM Scripts**: Использование встроенных возможностей NPM через скрипты в `package.json`.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+#### Конфигурация и экосистема
+Инструменты настраиваются через конфигурационные файлы, определяющие:
+- Точки входа
+- Правила обработки файлов
+- Оптимизации для production-режима
+- Настройки dev-сервера
 
-### Making a Progressive Web App
+NPM обеспечивает воспроизводимость сборок через файл `package-lock.json`.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+**Вывод:** Эволюция инструментов сборки прошла путь от таск-раннеров до мета-инструментов нового поколения. Тренд движется к уменьшению сложности конфигурации, увеличению скорости и лучшей поддержке нативных возможностей. Выбор инструмента зависит от специфики проекта: Webpack для крупных приложений, Rollup для библиотек, Vite для веб-приложений на современных фреймворках.
 
-### Advanced Configuration
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+## ГЛАВА 2. ПРАКТИЧЕСКАЯ ЧАСТЬ
 
-### Deployment
+### 2.1. Предметная область интернет-магазина настольных игр
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+Рынок настольных игр – динамично развивающаяся индустрия с устойчивым ростом. Целевая аудитория разнообразна: семьи с детьми, студенты, офисные работники, ценители стратегических игр. Актуальные тренды: рост популярности кооперативных игр, образовательных продуктов и игр для вечеринок.
 
-### `npm run build` fails to minify
+### 2.2. Описание дизайна сайта
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Сайт интернет-магазина "Sedlo" построен по модульной структуре с четким разделением функциональных зон:
+
+#### Основные разделы:
+1. **START** – главная страница, визитная карточка компании
+2. **FACTS** – построение доверия, демонстрация экспертизы
+3. **CATALOG** – центральный элемент с системой каталогизации и фильтрации
+4. **CONTACT** – контактная информация и система отзывов
+5. **BUY NOW** – кнопка быстрого заказа
+
+### 2.3. Описание структуры сайта
+
+#### Навигационная система
+```jsx
+<header className="header">
+  <div className="logo">
+    <h1>SEDLO</h1>
+  </div>
+  <nav className="navigation">
+    <button onClick={() => setActiveSection('start')}>START</button>
+    <button onClick={() => setActiveSection('facts')}>FACTS</button>
+    <button onClick={() => setActiveSection('catalog')}>CATALOG</button>
+    <button onClick={() => setActiveSection('contact')}>CONTACT</button>
+    <button className="buy-now">BUY NOW</button>
+  </nav>
+</header>
+```
+
+#### Система каталога товаров
+```jsx
+const products = [
+  { 
+    id: 1, 
+    name: 'Ужас аркхеиа', 
+    price: 2990, 
+    category: 'Настольные',
+    isHit: true,
+    isNew: false,
+    image: '/images/arkhem.png',
+    description: 'Эпическая стратегическая игра'
+  }
+];
+```
+
+#### Система фильтрации
+- Фильтрация по категориям: "Настольные игры", "ККИ", "Аксессуары", "Сувениры", "НРИ"
+- Фильтры по статусу: "Хит", "Новинка"
+- Одновременное применение нескольких критериев
+
+#### Корзина покупок
+- Прилипающий сайдбар
+- Динамический расчет суммы
+- Модальное окно оформления заказа
+
+#### Система отзывов
+- Форма добавления отзывов
+- Анимированный слайдер
+- Хранение в localStorage
+
+### 2.4. Архитектурные решения
+
+Главный компонент управляет состоянием приложения:
+```jsx
+const App = () => {
+  const [activeSection, setActiveSection] = useState('start');
+  const [cartItems, setCartItems] = useState([]);
+  const [reviews, setReviews] = useState([]);
+  
+  return (
+    <div className="app">
+      <Header />
+      <main>{renderSection()}</main>
+      <CartSidebar />
+      {showOrderModal && <OrderModal />}
+    </div>
+  );
+};
+```
+
+**Ключевые особенности реализации:**
+- Компонентный подход с разделением ответственности
+- Централизованное управление состоянием
+- Адаптивный дизайн с поддержкой мобильных устройств
+- Использование localStorage для сохранения данных
+- Плавные анимации и переходы
+
+---
+
+## ЗАКЛЮЧЕНИЕ
+
+Разработанный интернет-магазин "Sedlo" представляет собой законченное коммерческое веб-приложение, демонстрирующее профессиональный подход к frontend-разработке. Проект успешно сочетает сложную бизнес-логику с элегантным пользовательским интерфейсом, соответствуя современным стандартам веб-разработки.
+
+Приложение готово к промышленному использованию и может быть развернуто как самостоятельный интернет-магазин или интегрировано в существующую инфраструктуру.
+
+**Перспективы развития:**
+- Добавление backend-интеграции
+- Реализация системы платежей
+- Разработка личного кабинета пользователя
+- Внедрение аналитики продаж
+
+---
+
+## СПИСОК ЛИТЕРАТУРЫ
+
+1. Дока. Современный учебник веб-разработки – https://doka.guide/
+2. Официальная документация React – https://react.dev/
+
+---
+
+## ПРИЛОЖЕНИЕ
+
+**Ссылка на репозиторий GitHub:**  
+https://github.com/SDNikita/Sedlo_React
+
+---
+
+### Технический стек:
+- **Frontend:** React, JavaScript (ES6+)
+- **Стилизация:** CSS3, Flexbox, Grid
+- **Управление состоянием:** React Hooks (useState)
+- **Хранение данных:** localStorage
+- **Адаптивность:** Mobile-first подход
+
+### Функциональность:
+- Каталог товаров с фильтрацией
+- Корзина покупок
+- Система отзывов со слайдером
+- Адаптивный дизайн
+- Модальные окна
+- Плавные анимации
+
+---
+*Работа выполнена в рамках учебного курса "Веб-Проектирование"*
+*Нижний Новгород, 2025 г.*
